@@ -8,266 +8,223 @@
     "Function": [],
     "Method": [
       {
-        "def": "AppWindowSwitcher:init()",
-        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.",
-        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
-        "name": "init",
+        "def": "AppWindowSwitcher:bindHotkey()",
+        "desc": "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)",
+        "doc": "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)\nto `show`.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "206",
+        "name": "bindHotkey",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * The AppWindowSwitcher object"
         ],
-        "signature": "AppWindowSwitcher:init()",
-        "stripped_doc": [
-          "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppWindowSwitcher:start()",
-        "desc": "Checks the configuration variables, logging a warning for each problem and resetting",
-        "doc": "Checks the configuration variables, logging a warning for each problem and resetting\ninvalid values to their defaults. The Spoon has no background watchers, so this is all it\ndoes; the first popup calls it if you don't. Safe to call repeatedly.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
-        "name": "start",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * The AppWindowSwitcher object"
-        ],
-        "signature": "AppWindowSwitcher:start()",
-        "stripped_doc": [
-          "Checks the configuration variables, logging a warning for each problem and resetting",
-          "invalid values to their defaults. The Spoon has no background watchers, so this is all it",
-          "does; the first popup calls it if you don't. Safe to call repeatedly.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppWindowSwitcher:stop()",
-        "desc": "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.",
-        "doc": "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
-        "name": "stop",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * The AppWindowSwitcher object"
-        ],
-        "signature": "AppWindowSwitcher:stop()",
-        "stripped_doc": [
-          "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.",
-          ""
-        ],
+        "signature": "AppWindowSwitcher:bindHotkey()",
+        "stripped_doc": "to `show`.",
         "type": "Method"
       },
       {
         "def": "AppWindowSwitcher:bindHotkeys(mapping)",
         "desc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"cmd\",\"alt\"}, \"w\"} }`.",
         "doc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"cmd\",\"alt\"}, \"w\"} }`.\nCalling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.\n\nParameters:\n * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "190",
         "name": "bindHotkeys",
         "notes": [],
         "parameters": [
-          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs",
-          ""
+          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs"
         ],
         "returns": [
           " * The AppWindowSwitcher object"
         ],
         "signature": "AppWindowSwitcher:bindHotkeys(mapping)",
-        "stripped_doc": [
-          "Binds hotkeys. `mapping` is a table like `{ show = {{\"cmd\",\"alt\"}, \"w\"} }`.",
-          "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppWindowSwitcher:bindHotkey()",
-        "desc": "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)",
-        "doc": "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)\nto `show`.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
-        "name": "bindHotkey",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * The AppWindowSwitcher object"
-        ],
-        "signature": "AppWindowSwitcher:bindHotkey()",
-        "stripped_doc": [
-          "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)",
-          "to `show`.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppWindowSwitcher:show()",
-        "desc": "Shows the window popup for the focused application. Type a column letter (on the left of",
-        "doc": "Shows the window popup for the focused application. Type a column letter (on the left of\neach tile) then a row letter (on the right) to bring that window forward, or click its tile.\nAn invalid letter flashes the popup. Delete goes back to choosing a column. Esc, switching to\nanother app, or `timeout` seconds without a key close it. Calling `show()` while the popup is\nopen closes it.\n\nParameters:\n * None\n\nReturns:\n * None",
-        "name": "show",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * None"
-        ],
-        "signature": "AppWindowSwitcher:show()",
-        "stripped_doc": [
-          "Shows the window popup for the focused application. Type a column letter (on the left of",
-          "each tile) then a row letter (on the right) to bring that window forward, or click its tile.",
-          "An invalid letter flashes the popup. Delete goes back to choosing a column. Esc, switching to",
-          "another app, or `timeout` seconds without a key close it. Calling `show()` while the popup is",
-          "open closes it.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppWindowSwitcher:showWindowChooser()",
-        "desc": "Deprecated alias for `show()`.",
-        "doc": "Deprecated alias for `show()`.\n\nParameters:\n * None\n\nReturns:\n * None",
-        "name": "showWindowChooser",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * None"
-        ],
-        "signature": "AppWindowSwitcher:showWindowChooser()",
-        "stripped_doc": [
-          "Deprecated alias for `show()`.",
-          ""
-        ],
+        "stripped_doc": "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
         "type": "Method"
       },
       {
         "def": "AppWindowSwitcher:close()",
         "desc": "Closes the popup if it is open.",
         "doc": "Closes the popup if it is open.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "417",
         "name": "close",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppWindowSwitcher:close()",
-        "stripped_doc": [
-          "Closes the popup if it is open.",
-          ""
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher:init()",
+        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.",
+        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "143",
+        "name": "init",
+        "notes": [],
+        "parameters": [
+          " * None"
         ],
+        "returns": [
+          " * The AppWindowSwitcher object"
+        ],
+        "signature": "AppWindowSwitcher:init()",
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher:show()",
+        "desc": "Shows the window popup for the focused application. Type a column letter (on the left of",
+        "doc": "Shows the window popup for the focused application. Type a column letter (on the left of\neach tile) then a row letter (on the right) to bring that window forward, or click its tile.\nAn invalid letter flashes the popup. Delete goes back to choosing a column. Esc, switching to\nanother app, or `timeout` seconds without a key close it. Calling `show()` while the popup is\nopen closes it.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "323",
+        "name": "show",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * None"
+        ],
+        "signature": "AppWindowSwitcher:show()",
+        "stripped_doc": "each tile) then a row letter (on the right) to bring that window forward, or click its tile.\nAn invalid letter flashes the popup. Delete goes back to choosing a column. Esc, switching to\nanother app, or `timeout` seconds without a key close it. Calling `show()` while the popup is\nopen closes it.",
+        "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher:showWindowChooser()",
+        "desc": "Deprecated alias for `show()`.",
+        "doc": "Deprecated alias for `show()`.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "404",
+        "name": "showWindowChooser",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * None"
+        ],
+        "signature": "AppWindowSwitcher:showWindowChooser()",
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher:start()",
+        "desc": "Checks the configuration variables, logging a warning for each problem and resetting",
+        "doc": "Checks the configuration variables, logging a warning for each problem and resetting\ninvalid values to their defaults. The Spoon has no background watchers, so this is all it\ndoes; the first popup calls it if you don't. Safe to call repeatedly.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "157",
+        "name": "start",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The AppWindowSwitcher object"
+        ],
+        "signature": "AppWindowSwitcher:start()",
+        "stripped_doc": "invalid values to their defaults. The Spoon has no background watchers, so this is all it\ndoes; the first popup calls it if you don't. Safe to call repeatedly.",
+        "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher:stop()",
+        "desc": "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.",
+        "doc": "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "174",
+        "name": "stop",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The AppWindowSwitcher object"
+        ],
+        "signature": "AppWindowSwitcher:stop()",
+        "stripped_doc": "",
         "type": "Method"
       }
     ],
     "Variable": [
       {
-        "def": "AppWindowSwitcher.logger",
-        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
-        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console.",
-        "name": "logger",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.logger",
-        "stripped_doc": [
-          "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
-          "configuration and errors appear in the Hammerspoon Console."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppWindowSwitcher.timeout",
-        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
-        "name": "timeout",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.timeout",
-        "stripped_doc": [
-          "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-          "Defaults to `10`."
-        ],
-        "type": "Variable"
-      },
-      {
         "def": "AppWindowSwitcher.columns",
         "desc": "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and",
         "doc": "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and\nshrinks its tiles to fit the screen. Defaults to `3`.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "71",
         "name": "columns",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppWindowSwitcher.columns",
-        "stripped_doc": [
-          "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and",
-          "shrinks its tiles to fit the screen. Defaults to `3`."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppWindowSwitcher.grid",
-        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,\n`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),\n`dimAlpha` (0\u20131), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.\nDefaults to `{}`.",
-        "name": "grid",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.grid",
-        "stripped_doc": [
-          "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-          "(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,",
-          "`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),",
-          "`dimAlpha` (0\u20131), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,",
-          "`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.",
-          "Defaults to `{}`."
-        ],
+        "stripped_doc": "shrinks its tiles to fit the screen. Defaults to `3`.",
         "type": "Variable"
       },
       {
         "def": "AppWindowSwitcher.defaultHotkeys",
         "desc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
         "doc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "87",
         "name": "defaultHotkeys",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppWindowSwitcher.defaultHotkeys",
-        "stripped_doc": [
-          "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup."
-        ],
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "AppWindowSwitcher.grid",
+        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
+        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,\n`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),\n`dimAlpha` (0–1), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.\nDefaults to `{}`.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "77",
+        "name": "grid",
+        "signature": "AppWindowSwitcher.grid",
+        "stripped_doc": "(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,\n`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),\n`dimAlpha` (0–1), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.\nDefaults to `{}`.",
         "type": "Variable"
       },
       {
         "def": "AppWindowSwitcher.hotkey",
         "desc": "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.",
         "doc": "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.\nUse `bindHotkeys{ show = { mods, key } }` instead.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "92",
         "name": "hotkey",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppWindowSwitcher.hotkey",
-        "stripped_doc": [
-          "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.",
-          "Use `bindHotkeys{ show = { mods, key } }` instead."
-        ],
+        "stripped_doc": "Use `bindHotkeys{ show = { mods, key } }` instead.",
+        "type": "Variable"
+      },
+      {
+        "def": "AppWindowSwitcher.logger",
+        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
+        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "33",
+        "name": "logger",
+        "signature": "AppWindowSwitcher.logger",
+        "stripped_doc": "configuration and errors appear in the Hammerspoon Console.",
+        "type": "Variable"
+      },
+      {
+        "def": "AppWindowSwitcher.timeout",
+        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
+        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "65",
+        "name": "timeout",
+        "signature": "AppWindowSwitcher.timeout",
+        "stripped_doc": "Defaults to `10`.",
         "type": "Variable"
       }
     ],
@@ -275,269 +232,226 @@
     "doc": "Keyboard-driven window switcher for the focused application: a popup grid of the app's\nwindows, sorted by title, under a header with the app's icon and name.\n\nEach tile shows its column letter on the left and its row letter on the right. Type the\ncolumn letter, then the row letter, to bring that window forward (typing the same letter\ntwice picks that column and that row), or click the tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, the hotkey again, switching to another\napp, or `timeout` seconds without a key close it. The grid is `columns` wide (3 by default)\nand grows downward, so there is no limit of 15 windows any more.\n\nConfigure it by setting the variables below on `spoon.AppWindowSwitcher` in\n`~/.hammerspoon/init.lua`, then call `bindHotkeys()` and `start()`.\n\nUpgrading from 2.x: Esc closes the popup (`Q` is now an ordinary letter). Windows fill the\ngrid row by row (A/A, B/A, C/A, A/B, ...) instead of column by column, so a window may get\na different letter pair. `hotkey` and `bindHotkey()` still work but are deprecated in favor\nof `bindHotkeys{ show = ... }`, and `showWindowChooser()` is an alias for `show()`.",
     "items": [
       {
-        "def": "AppWindowSwitcher.columns",
-        "desc": "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and",
-        "doc": "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and\nshrinks its tiles to fit the screen. Defaults to `3`.",
-        "name": "columns",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.columns",
-        "stripped_doc": [
-          "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and",
-          "shrinks its tiles to fit the screen. Defaults to `3`."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppWindowSwitcher.defaultHotkeys",
-        "desc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
-        "doc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
-        "name": "defaultHotkeys",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.defaultHotkeys",
-        "stripped_doc": [
-          "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppWindowSwitcher.grid",
-        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,\n`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),\n`dimAlpha` (0\u20131), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.\nDefaults to `{}`.",
-        "name": "grid",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.grid",
-        "stripped_doc": [
-          "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-          "(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,",
-          "`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),",
-          "`dimAlpha` (0\u20131), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,",
-          "`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.",
-          "Defaults to `{}`."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppWindowSwitcher.hotkey",
-        "desc": "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.",
-        "doc": "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.\nUse `bindHotkeys{ show = { mods, key } }` instead.",
-        "name": "hotkey",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.hotkey",
-        "stripped_doc": [
-          "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.",
-          "Use `bindHotkeys{ show = { mods, key } }` instead."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppWindowSwitcher.logger",
-        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
-        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console.",
-        "name": "logger",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.logger",
-        "stripped_doc": [
-          "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
-          "configuration and errors appear in the Hammerspoon Console."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppWindowSwitcher.timeout",
-        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
-        "name": "timeout",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppWindowSwitcher.timeout",
-        "stripped_doc": [
-          "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-          "Defaults to `10`."
-        ],
-        "type": "Variable"
-      },
-      {
         "def": "AppWindowSwitcher:bindHotkey()",
         "desc": "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)",
         "doc": "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)\nto `show`.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "206",
         "name": "bindHotkey",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * The AppWindowSwitcher object"
         ],
         "signature": "AppWindowSwitcher:bindHotkey()",
-        "stripped_doc": [
-          "Deprecated: use `bindHotkeys`. Binds the `hotkey` variable (`{ mods = {...}, key = \"w\" }`)",
-          "to `show`.",
-          ""
-        ],
+        "stripped_doc": "to `show`.",
         "type": "Method"
       },
       {
         "def": "AppWindowSwitcher:bindHotkeys(mapping)",
         "desc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"cmd\",\"alt\"}, \"w\"} }`.",
         "doc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"cmd\",\"alt\"}, \"w\"} }`.\nCalling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.\n\nParameters:\n * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "190",
         "name": "bindHotkeys",
         "notes": [],
         "parameters": [
-          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs",
-          ""
+          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs"
         ],
         "returns": [
           " * The AppWindowSwitcher object"
         ],
         "signature": "AppWindowSwitcher:bindHotkeys(mapping)",
-        "stripped_doc": [
-          "Binds hotkeys. `mapping` is a table like `{ show = {{\"cmd\",\"alt\"}, \"w\"} }`.",
-          "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
-          ""
-        ],
+        "stripped_doc": "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
         "type": "Method"
       },
       {
         "def": "AppWindowSwitcher:close()",
         "desc": "Closes the popup if it is open.",
         "doc": "Closes the popup if it is open.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "417",
         "name": "close",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppWindowSwitcher:close()",
-        "stripped_doc": [
-          "Closes the popup if it is open.",
-          ""
-        ],
+        "stripped_doc": "",
         "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher.columns",
+        "desc": "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and",
+        "doc": "Number of columns in the grid, from 1 to 26. The grid grows downward (up to 26 rows) and\nshrinks its tiles to fit the screen. Defaults to `3`.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "71",
+        "name": "columns",
+        "signature": "AppWindowSwitcher.columns",
+        "stripped_doc": "shrinks its tiles to fit the screen. Defaults to `3`.",
+        "type": "Variable"
+      },
+      {
+        "def": "AppWindowSwitcher.defaultHotkeys",
+        "desc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
+        "doc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "87",
+        "name": "defaultHotkeys",
+        "signature": "AppWindowSwitcher.defaultHotkeys",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "AppWindowSwitcher.grid",
+        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
+        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,\n`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),\n`dimAlpha` (0–1), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.\nDefaults to `{}`.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "77",
+        "name": "grid",
+        "signature": "AppWindowSwitcher.grid",
+        "stripped_doc": "(default 360), `cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`,\n`cornerRadius`, `headerHeight`, `headerFontSize` (22) (points), `flashDuration` (seconds),\n`dimAlpha` (0–1), and `background` / `flashColor` / `addressColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). E.g. `{ cellWidth = 300, addressColor = \"#FFFFFF\" }`.\nDefaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "AppWindowSwitcher.hotkey",
+        "desc": "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.",
+        "doc": "Deprecated: the hotkey that `bindHotkey()` binds, as `{ mods = {...}, key = \"w\" }`.\nUse `bindHotkeys{ show = { mods, key } }` instead.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "92",
+        "name": "hotkey",
+        "signature": "AppWindowSwitcher.hotkey",
+        "stripped_doc": "Use `bindHotkeys{ show = { mods, key } }` instead.",
+        "type": "Variable"
       },
       {
         "def": "AppWindowSwitcher:init()",
         "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.",
         "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "143",
         "name": "init",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * The AppWindowSwitcher object"
         ],
         "signature": "AppWindowSwitcher:init()",
-        "stripped_doc": [
-          "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.",
-          ""
-        ],
+        "stripped_doc": "",
         "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher.logger",
+        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
+        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "33",
+        "name": "logger",
+        "signature": "AppWindowSwitcher.logger",
+        "stripped_doc": "configuration and errors appear in the Hammerspoon Console.",
+        "type": "Variable"
       },
       {
         "def": "AppWindowSwitcher:show()",
         "desc": "Shows the window popup for the focused application. Type a column letter (on the left of",
         "doc": "Shows the window popup for the focused application. Type a column letter (on the left of\neach tile) then a row letter (on the right) to bring that window forward, or click its tile.\nAn invalid letter flashes the popup. Delete goes back to choosing a column. Esc, switching to\nanother app, or `timeout` seconds without a key close it. Calling `show()` while the popup is\nopen closes it.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "323",
         "name": "show",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppWindowSwitcher:show()",
-        "stripped_doc": [
-          "Shows the window popup for the focused application. Type a column letter (on the left of",
-          "each tile) then a row letter (on the right) to bring that window forward, or click its tile.",
-          "An invalid letter flashes the popup. Delete goes back to choosing a column. Esc, switching to",
-          "another app, or `timeout` seconds without a key close it. Calling `show()` while the popup is",
-          "open closes it.",
-          ""
-        ],
+        "stripped_doc": "each tile) then a row letter (on the right) to bring that window forward, or click its tile.\nAn invalid letter flashes the popup. Delete goes back to choosing a column. Esc, switching to\nanother app, or `timeout` seconds without a key close it. Calling `show()` while the popup is\nopen closes it.",
         "type": "Method"
       },
       {
         "def": "AppWindowSwitcher:showWindowChooser()",
         "desc": "Deprecated alias for `show()`.",
         "doc": "Deprecated alias for `show()`.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "404",
         "name": "showWindowChooser",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppWindowSwitcher:showWindowChooser()",
-        "stripped_doc": [
-          "Deprecated alias for `show()`.",
-          ""
-        ],
+        "stripped_doc": "",
         "type": "Method"
       },
       {
         "def": "AppWindowSwitcher:start()",
         "desc": "Checks the configuration variables, logging a warning for each problem and resetting",
         "doc": "Checks the configuration variables, logging a warning for each problem and resetting\ninvalid values to their defaults. The Spoon has no background watchers, so this is all it\ndoes; the first popup calls it if you don't. Safe to call repeatedly.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "157",
         "name": "start",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * The AppWindowSwitcher object"
         ],
         "signature": "AppWindowSwitcher:start()",
-        "stripped_doc": [
-          "Checks the configuration variables, logging a warning for each problem and resetting",
-          "invalid values to their defaults. The Spoon has no background watchers, so this is all it",
-          "does; the first popup calls it if you don't. Safe to call repeatedly.",
-          ""
-        ],
+        "stripped_doc": "invalid values to their defaults. The Spoon has no background watchers, so this is all it\ndoes; the first popup calls it if you don't. Safe to call repeatedly.",
         "type": "Method"
       },
       {
         "def": "AppWindowSwitcher:stop()",
         "desc": "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.",
         "doc": "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppWindowSwitcher object",
+        "examples": [],
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "174",
         "name": "stop",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * The AppWindowSwitcher object"
         ],
         "signature": "AppWindowSwitcher:stop()",
-        "stripped_doc": [
-          "Closes the popup if it is open. Safe to call repeatedly, and before `start()`.",
-          ""
-        ],
+        "stripped_doc": "",
         "type": "Method"
+      },
+      {
+        "def": "AppWindowSwitcher.timeout",
+        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
+        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
+        "file": "Source/AppWindowSwitcher.spoon//init.lua",
+        "lineno": "65",
+        "name": "timeout",
+        "signature": "AppWindowSwitcher.timeout",
+        "stripped_doc": "Defaults to `10`.",
+        "type": "Variable"
       }
     ],
     "name": "AppWindowSwitcher",
-    "stripped_doc": [],
+    "stripped_doc": "windows, sorted by title, under a header with the app's icon and name.\n\nEach tile shows its column letter on the left and its row letter on the right. Type the\ncolumn letter, then the row letter, to bring that window forward (typing the same letter\ntwice picks that column and that row), or click the tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, the hotkey again, switching to another\napp, or `timeout` seconds without a key close it. The grid is `columns` wide (3 by default)\nand grows downward, so there is no limit of 15 windows any more.\n\nConfigure it by setting the variables below on `spoon.AppWindowSwitcher` in\n`~/.hammerspoon/init.lua`, then call `bindHotkeys()` and `start()`.\n\nUpgrading from 2.x: Esc closes the popup (`Q` is now an ordinary letter). Windows fill the\ngrid row by row (A/A, B/A, C/A, A/B, ...) instead of column by column, so a window may get\na different letter pair. `hotkey` and `bindHotkey()` still work but are deprecated in favor\nof `bindHotkeys{ show = ... }`, and `showWindowChooser()` is an alias for `show()`.",
     "submodules": [],
     "type": "Module"
   }
