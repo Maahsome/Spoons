@@ -5,8 +5,13 @@
     "type": "Module"
   },
   {
-    "desc": "Grid-based window swticher for the currently focused application.",
+    "desc": "Grid-based window switcher for the currently focused application.",
     "name": "AppWindowSwitcher",
+    "type": "Module"
+  },
+  {
+    "desc": "Grid-based window switcher for for Google Chrome Profiles.",
+    "name": "ChromeProfileSwitcher",
     "type": "Module"
   },
   {
