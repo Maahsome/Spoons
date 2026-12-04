@@ -1,0 +1,8 @@
+-- busted config: run `busted` from this folder (or `make test` from the repo root).
+-- The Spoon's own folder goes on package.path, so specs can require("address") etc.
+return {
+  default = {
+    ROOT = { "spec" },
+    lpath = "./?.lua",
+  },
+}
