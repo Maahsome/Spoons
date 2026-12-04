@@ -1,0 +1,472 @@
+[
+  {
+    "Command": [],
+    "Constant": [],
+    "Constructor": [],
+    "Deprecated": [],
+    "Field": [],
+    "Function": [],
+    "Method": [
+      {
+        "def": "ChromeProfileSwitcher:bindHotkeys(mapping)",
+        "desc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"p\"} }`.",
+        "doc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"p\"} }`.\nCalling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.\n\nParameters:\n * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "145",
+        "name": "bindHotkeys",
+        "notes": [],
+        "parameters": [
+          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:bindHotkeys(mapping)",
+        "stripped_doc": "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher:init()",
+        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.",
+        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.\n\nParameters:\n * None\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "131",
+        "name": "init",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:init()",
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher:printProfiles()",
+        "desc": "Prints each profile shown in the grid to the Hammerspoon Console as `dir<TAB>name`, in grid",
+        "doc": "Prints each profile shown in the grid to the Hammerspoon Console as `dir<TAB>name`, in grid\norder. Use it to find the profile directories that `colors`, `order` and `hidden` are keyed\nby. Profiles listed in `hidden` are left out; remove them from `hidden` to see every profile.\nDoesn't open the popup.\n\nParameters:\n * None\n\nReturns:\n * The list of profiles (tables with `dir` and `displayName` fields), or `nil` if Chrome's\n   `Local State` can't be read (an alert has already been shown)",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "417",
+        "name": "printProfiles",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The list of profiles (tables with `dir` and `displayName` fields), or `nil` if Chrome's",
+          "   `Local State` can't be read (an alert has already been shown)"
+        ],
+        "signature": "ChromeProfileSwitcher:printProfiles()",
+        "stripped_doc": "order. Use it to find the profile directories that `colors`, `order` and `hidden` are keyed\nby. Profiles listed in `hidden` are left out; remove them from `hidden` to see every profile.\nDoesn't open the popup.",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher:show()",
+        "desc": "Shows the profile chooser popup. Type a column letter (`A`–`D`, on the left of each tile)",
+        "doc": "Shows the profile chooser popup. Type a column letter (`A`–`D`, on the left of each tile)\nthen a row letter (on the right) to activate a profile, or click its cell. An invalid\nletter flashes the popup. Delete goes back to choosing a column. Esc, switching to another\napp, or `timeout` seconds without a key close it. Calling `show()` while the popup is open\ncloses it.\n\nAfter a selection, the most recently used window of that profile comes forward (switching\nto its Space if needed). If the profile has no window, a new one opens in that profile.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "352",
+        "name": "show",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * None"
+        ],
+        "signature": "ChromeProfileSwitcher:show()",
+        "stripped_doc": "then a row letter (on the right) to activate a profile, or click its cell. An invalid\nletter flashes the popup. Delete goes back to choosing a column. Esc, switching to another\napp, or `timeout` seconds without a key close it. Calling `show()` while the popup is open\ncloses it.\nAfter a selection, the most recently used window of that profile comes forward (switching\nto its Space if needed). If the profile has no window, a new one opens in that profile.",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher:start()",
+        "desc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid",
+        "doc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid\nvalues to their defaults), then starts tracking Chrome's windows on every Space, so the most\nrecently used window of a profile can be brought forward. Safe to call repeatedly (the\ntracker is replaced).\n\nParameters:\n * None\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "161",
+        "name": "start",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:start()",
+        "stripped_doc": "values to their defaults), then starts tracking Chrome's windows on every Space, so the most\nrecently used window of a profile can be brought forward. Safe to call repeatedly (the\ntracker is replaced).",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher:stop()",
+        "desc": "Stops tracking Chrome's windows and closes the popup if it is open.",
+        "doc": "Stops tracking Chrome's windows and closes the popup if it is open.\nSafe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "181",
+        "name": "stop",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:stop()",
+        "stripped_doc": "Safe to call repeatedly, and before `start()`.",
+        "type": "Method"
+      }
+    ],
+    "Variable": [
+      {
+        "def": "ChromeProfileSwitcher.chromeAppName",
+        "desc": "The Chrome application name, used to find its windows and with `open -a` to launch a profile.",
+        "doc": "The Chrome application name, used to find its windows and with `open -a` to launch a profile.\nDefaults to `\"Google Chrome\"`. The window tracker is per app, so call `start()` again after\nchanging it.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "91",
+        "name": "chromeAppName",
+        "signature": "ChromeProfileSwitcher.chromeAppName",
+        "stripped_doc": "Defaults to `\"Google Chrome\"`. The window tracker is per app, so call `start()` again after\nchanging it.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.chromeUserDataDir",
+        "desc": "Chrome's user data directory (the folder that contains `Local State`).",
+        "doc": "Chrome's user data directory (the folder that contains `Local State`).\nDefaults to `~/Library/Application Support/Google/Chrome`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "98",
+        "name": "chromeUserDataDir",
+        "signature": "ChromeProfileSwitcher.chromeUserDataDir",
+        "stripped_doc": "Defaults to `~/Library/Application Support/Google/Chrome`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.colors",
+        "desc": "Per-profile cell colors keyed by profile directory, e.g. `{ [\"Profile 2\"] = \"#0052CC\" }`.",
+        "doc": "Per-profile cell colors keyed by profile directory, e.g. `{ [\"Profile 2\"] = \"#0052CC\" }`.\nA color is `\"#RRGGBB\"`, `\"RRGGBB\"`, `\"#RGB\"` or an `hs.drawing.color` table\n(`{red=, green=, blue=}`, `{hex=\"#…\"}` or `{white=}`, each with an optional `alpha`).\nOverrides Chrome's own profile color; profiles not listed keep Chrome's color.\nDefaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "70",
+        "name": "colors",
+        "signature": "ChromeProfileSwitcher.colors",
+        "stripped_doc": "A color is `\"#RRGGBB\"`, `\"RRGGBB\"`, `\"#RGB\"` or an `hs.drawing.color` table\n(`{red=, green=, blue=}`, `{hex=\"#…\"}` or `{white=}`, each with an optional `alpha`).\nOverrides Chrome's own profile color; profiles not listed keep Chrome's color.\nDefaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.defaultHotkeys",
+        "desc": "Default hotkey mapping. `show` opens the profile popup.",
+        "doc": "Default hotkey mapping. `show` opens the profile popup.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "126",
+        "name": "defaultHotkeys",
+        "signature": "ChromeProfileSwitcher.defaultHotkeys",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.grid",
+        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`,",
+        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`,\n`cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`, `cornerRadius` (points),\n`flashDuration` (seconds), `dimAlpha` (0–1), and `background` / `flashColor` / `addressColor`\n(colors, in any form `colors` accepts). `addressColor` is the color of the column (left) and\nrow (right) letters in each tile; defaults to yellow.\nE.g. `{ cellWidth = 150, addressColor = \"#FFFFFF\" }`. Defaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "116",
+        "name": "grid",
+        "signature": "ChromeProfileSwitcher.grid",
+        "stripped_doc": "`cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`, `cornerRadius` (points),\n`flashDuration` (seconds), `dimAlpha` (0–1), and `background` / `flashColor` / `addressColor`\n(colors, in any form `colors` accepts). `addressColor` is the color of the column (left) and\nrow (right) letters in each tile; defaults to yellow.\nE.g. `{ cellWidth = 150, addressColor = \"#FFFFFF\" }`. Defaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.hidden",
+        "desc": "Profile directories left out of the grid entirely, e.g. `{ \"Profile 1\" }`. Defaults to `{}`.",
+        "doc": "Profile directories left out of the grid entirely, e.g. `{ \"Profile 1\" }`. Defaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "86",
+        "name": "hidden",
+        "signature": "ChromeProfileSwitcher.hidden",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.logger",
+        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
+        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console. For more detail, set e.g.\n`spoon.ChromeProfileSwitcher.logger.setLogLevel(\"debug\")`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "22",
+        "name": "logger",
+        "signature": "ChromeProfileSwitcher.logger",
+        "stripped_doc": "configuration and errors appear in the Hammerspoon Console. For more detail, set e.g.\n`spoon.ChromeProfileSwitcher.logger.setLogLevel(\"debug\")`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.order",
+        "desc": "Profile directories shown first in the grid, in this order, e.g. `{ \"Profile 2\", \"Default\" }`.",
+        "doc": "Profile directories shown first in the grid, in this order, e.g. `{ \"Profile 2\", \"Default\" }`.\nThe remaining profiles follow in natural directory order (`Default`, `Profile 1`, `Profile 2`, …).\nDefaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "79",
+        "name": "order",
+        "signature": "ChromeProfileSwitcher.order",
+        "stripped_doc": "The remaining profiles follow in natural directory order (`Default`, `Profile 1`, `Profile 2`, …).\nDefaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.spaceSwitchDelay",
+        "desc": "Seconds to wait after switching to another Space before focusing the profile's window.",
+        "doc": "Seconds to wait after switching to another Space before focusing the profile's window.\nMust be 0 or more. Defaults to `0.3`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "110",
+        "name": "spaceSwitchDelay",
+        "signature": "ChromeProfileSwitcher.spaceSwitchDelay",
+        "stripped_doc": "Must be 0 or more. Defaults to `0.3`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.timeout",
+        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
+        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "104",
+        "name": "timeout",
+        "signature": "ChromeProfileSwitcher.timeout",
+        "stripped_doc": "Defaults to `10`.",
+        "type": "Variable"
+      }
+    ],
+    "desc": "Keyboard-driven Google Chrome profile switcher: a popup grid of profiles,",
+    "doc": "Keyboard-driven Google Chrome profile switcher: a popup grid of profiles,\nselected by typing a column letter then a row letter.\n\nConfigure it by setting the variables below on `spoon.ChromeProfileSwitcher` in\n`~/.hammerspoon/init.lua` **before** calling `start()`, which checks them and logs a warning\nfor each problem. Profiles are keyed by their Chrome profile directory (`\"Default\"`,\n`\"Profile 2\"`, ...), never by name. Profiles are re-read on every popup, so changes made\nafter `start()` still apply on the next popup (they just aren't checked).",
+    "items": [
+      {
+        "def": "ChromeProfileSwitcher:bindHotkeys(mapping)",
+        "desc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"p\"} }`.",
+        "doc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"p\"} }`.\nCalling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.\n\nParameters:\n * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "145",
+        "name": "bindHotkeys",
+        "notes": [],
+        "parameters": [
+          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:bindHotkeys(mapping)",
+        "stripped_doc": "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher.chromeAppName",
+        "desc": "The Chrome application name, used to find its windows and with `open -a` to launch a profile.",
+        "doc": "The Chrome application name, used to find its windows and with `open -a` to launch a profile.\nDefaults to `\"Google Chrome\"`. The window tracker is per app, so call `start()` again after\nchanging it.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "91",
+        "name": "chromeAppName",
+        "signature": "ChromeProfileSwitcher.chromeAppName",
+        "stripped_doc": "Defaults to `\"Google Chrome\"`. The window tracker is per app, so call `start()` again after\nchanging it.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.chromeUserDataDir",
+        "desc": "Chrome's user data directory (the folder that contains `Local State`).",
+        "doc": "Chrome's user data directory (the folder that contains `Local State`).\nDefaults to `~/Library/Application Support/Google/Chrome`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "98",
+        "name": "chromeUserDataDir",
+        "signature": "ChromeProfileSwitcher.chromeUserDataDir",
+        "stripped_doc": "Defaults to `~/Library/Application Support/Google/Chrome`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.colors",
+        "desc": "Per-profile cell colors keyed by profile directory, e.g. `{ [\"Profile 2\"] = \"#0052CC\" }`.",
+        "doc": "Per-profile cell colors keyed by profile directory, e.g. `{ [\"Profile 2\"] = \"#0052CC\" }`.\nA color is `\"#RRGGBB\"`, `\"RRGGBB\"`, `\"#RGB\"` or an `hs.drawing.color` table\n(`{red=, green=, blue=}`, `{hex=\"#…\"}` or `{white=}`, each with an optional `alpha`).\nOverrides Chrome's own profile color; profiles not listed keep Chrome's color.\nDefaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "70",
+        "name": "colors",
+        "signature": "ChromeProfileSwitcher.colors",
+        "stripped_doc": "A color is `\"#RRGGBB\"`, `\"RRGGBB\"`, `\"#RGB\"` or an `hs.drawing.color` table\n(`{red=, green=, blue=}`, `{hex=\"#…\"}` or `{white=}`, each with an optional `alpha`).\nOverrides Chrome's own profile color; profiles not listed keep Chrome's color.\nDefaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.defaultHotkeys",
+        "desc": "Default hotkey mapping. `show` opens the profile popup.",
+        "doc": "Default hotkey mapping. `show` opens the profile popup.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "126",
+        "name": "defaultHotkeys",
+        "signature": "ChromeProfileSwitcher.defaultHotkeys",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.grid",
+        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`,",
+        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`,\n`cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`, `cornerRadius` (points),\n`flashDuration` (seconds), `dimAlpha` (0–1), and `background` / `flashColor` / `addressColor`\n(colors, in any form `colors` accepts). `addressColor` is the color of the column (left) and\nrow (right) letters in each tile; defaults to yellow.\nE.g. `{ cellWidth = 150, addressColor = \"#FFFFFF\" }`. Defaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "116",
+        "name": "grid",
+        "signature": "ChromeProfileSwitcher.grid",
+        "stripped_doc": "`cellHeight`, `gap`, `padding`, `fontSize`, `addressFontSize`, `cornerRadius` (points),\n`flashDuration` (seconds), `dimAlpha` (0–1), and `background` / `flashColor` / `addressColor`\n(colors, in any form `colors` accepts). `addressColor` is the color of the column (left) and\nrow (right) letters in each tile; defaults to yellow.\nE.g. `{ cellWidth = 150, addressColor = \"#FFFFFF\" }`. Defaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.hidden",
+        "desc": "Profile directories left out of the grid entirely, e.g. `{ \"Profile 1\" }`. Defaults to `{}`.",
+        "doc": "Profile directories left out of the grid entirely, e.g. `{ \"Profile 1\" }`. Defaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "86",
+        "name": "hidden",
+        "signature": "ChromeProfileSwitcher.hidden",
+        "stripped_doc": "",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher:init()",
+        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.",
+        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself.\n\nParameters:\n * None\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "131",
+        "name": "init",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:init()",
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher.logger",
+        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
+        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console. For more detail, set e.g.\n`spoon.ChromeProfileSwitcher.logger.setLogLevel(\"debug\")`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "22",
+        "name": "logger",
+        "signature": "ChromeProfileSwitcher.logger",
+        "stripped_doc": "configuration and errors appear in the Hammerspoon Console. For more detail, set e.g.\n`spoon.ChromeProfileSwitcher.logger.setLogLevel(\"debug\")`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher.order",
+        "desc": "Profile directories shown first in the grid, in this order, e.g. `{ \"Profile 2\", \"Default\" }`.",
+        "doc": "Profile directories shown first in the grid, in this order, e.g. `{ \"Profile 2\", \"Default\" }`.\nThe remaining profiles follow in natural directory order (`Default`, `Profile 1`, `Profile 2`, …).\nDefaults to `{}`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "79",
+        "name": "order",
+        "signature": "ChromeProfileSwitcher.order",
+        "stripped_doc": "The remaining profiles follow in natural directory order (`Default`, `Profile 1`, `Profile 2`, …).\nDefaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher:printProfiles()",
+        "desc": "Prints each profile shown in the grid to the Hammerspoon Console as `dir<TAB>name`, in grid",
+        "doc": "Prints each profile shown in the grid to the Hammerspoon Console as `dir<TAB>name`, in grid\norder. Use it to find the profile directories that `colors`, `order` and `hidden` are keyed\nby. Profiles listed in `hidden` are left out; remove them from `hidden` to see every profile.\nDoesn't open the popup.\n\nParameters:\n * None\n\nReturns:\n * The list of profiles (tables with `dir` and `displayName` fields), or `nil` if Chrome's\n   `Local State` can't be read (an alert has already been shown)",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "417",
+        "name": "printProfiles",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The list of profiles (tables with `dir` and `displayName` fields), or `nil` if Chrome's",
+          "   `Local State` can't be read (an alert has already been shown)"
+        ],
+        "signature": "ChromeProfileSwitcher:printProfiles()",
+        "stripped_doc": "order. Use it to find the profile directories that `colors`, `order` and `hidden` are keyed\nby. Profiles listed in `hidden` are left out; remove them from `hidden` to see every profile.\nDoesn't open the popup.",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher:show()",
+        "desc": "Shows the profile chooser popup. Type a column letter (`A`–`D`, on the left of each tile)",
+        "doc": "Shows the profile chooser popup. Type a column letter (`A`–`D`, on the left of each tile)\nthen a row letter (on the right) to activate a profile, or click its cell. An invalid\nletter flashes the popup. Delete goes back to choosing a column. Esc, switching to another\napp, or `timeout` seconds without a key close it. Calling `show()` while the popup is open\ncloses it.\n\nAfter a selection, the most recently used window of that profile comes forward (switching\nto its Space if needed). If the profile has no window, a new one opens in that profile.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "352",
+        "name": "show",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * None"
+        ],
+        "signature": "ChromeProfileSwitcher:show()",
+        "stripped_doc": "then a row letter (on the right) to activate a profile, or click its cell. An invalid\nletter flashes the popup. Delete goes back to choosing a column. Esc, switching to another\napp, or `timeout` seconds without a key close it. Calling `show()` while the popup is open\ncloses it.\nAfter a selection, the most recently used window of that profile comes forward (switching\nto its Space if needed). If the profile has no window, a new one opens in that profile.",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher.spaceSwitchDelay",
+        "desc": "Seconds to wait after switching to another Space before focusing the profile's window.",
+        "doc": "Seconds to wait after switching to another Space before focusing the profile's window.\nMust be 0 or more. Defaults to `0.3`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "110",
+        "name": "spaceSwitchDelay",
+        "signature": "ChromeProfileSwitcher.spaceSwitchDelay",
+        "stripped_doc": "Must be 0 or more. Defaults to `0.3`.",
+        "type": "Variable"
+      },
+      {
+        "def": "ChromeProfileSwitcher:start()",
+        "desc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid",
+        "doc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid\nvalues to their defaults), then starts tracking Chrome's windows on every Space, so the most\nrecently used window of a profile can be brought forward. Safe to call repeatedly (the\ntracker is replaced).\n\nParameters:\n * None\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "161",
+        "name": "start",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:start()",
+        "stripped_doc": "values to their defaults), then starts tracking Chrome's windows on every Space, so the most\nrecently used window of a profile can be brought forward. Safe to call repeatedly (the\ntracker is replaced).",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher:stop()",
+        "desc": "Stops tracking Chrome's windows and closes the popup if it is open.",
+        "doc": "Stops tracking Chrome's windows and closes the popup if it is open.\nSafe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The ChromeProfileSwitcher object",
+        "examples": [],
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "181",
+        "name": "stop",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The ChromeProfileSwitcher object"
+        ],
+        "signature": "ChromeProfileSwitcher:stop()",
+        "stripped_doc": "Safe to call repeatedly, and before `start()`.",
+        "type": "Method"
+      },
+      {
+        "def": "ChromeProfileSwitcher.timeout",
+        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
+        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
+        "file": "Source/ChromeProfileSwitcher.spoon//init.lua",
+        "lineno": "104",
+        "name": "timeout",
+        "signature": "ChromeProfileSwitcher.timeout",
+        "stripped_doc": "Defaults to `10`.",
+        "type": "Variable"
+      }
+    ],
+    "name": "ChromeProfileSwitcher",
+    "stripped_doc": "selected by typing a column letter then a row letter.\n\nConfigure it by setting the variables below on `spoon.ChromeProfileSwitcher` in\n`~/.hammerspoon/init.lua` **before** calling `start()`, which checks them and logs a warning\nfor each problem. Profiles are keyed by their Chrome profile directory (`\"Default\"`,\n`\"Profile 2\"`, ...), never by name. Profiles are re-read on every popup, so changes made\nafter `start()` still apply on the next popup (they just aren't checked).",
+    "submodules": [],
+    "type": "Module"
+  }
+]

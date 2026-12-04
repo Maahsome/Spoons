@@ -8,286 +8,234 @@
     "Function": [],
     "Method": [
       {
-        "def": "AppLauncherSwitcher:init()",
-        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has",
-        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has\nno side effects: tracking running apps starts with `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
-        "name": "init",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * The AppLauncherSwitcher object"
-        ],
-        "signature": "AppLauncherSwitcher:init()",
-        "stripped_doc": [
-          "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has",
-          "no side effects: tracking running apps starts with `start()`.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppLauncherSwitcher:start()",
-        "desc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid",
-        "doc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid\nvalues to their defaults), then starts tracking running apps in the background, so the popup\nopens without delay. Safe to call repeatedly.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
-        "name": "start",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * The AppLauncherSwitcher object"
-        ],
-        "signature": "AppLauncherSwitcher:start()",
-        "stripped_doc": [
-          "Checks the configuration variables (logging a warning for each problem, and resetting invalid",
-          "values to their defaults), then starts tracking running apps in the background, so the popup",
-          "opens without delay. Safe to call repeatedly.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppLauncherSwitcher:stop()",
-        "desc": "Closes the popup if it is open and stops tracking running apps.",
-        "doc": "Closes the popup if it is open and stops tracking running apps.\nSafe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
-        "name": "stop",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * The AppLauncherSwitcher object"
-        ],
-        "signature": "AppLauncherSwitcher:stop()",
-        "stripped_doc": [
-          "Closes the popup if it is open and stops tracking running apps.",
-          "Safe to call repeatedly, and before `start()`.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
         "def": "AppLauncherSwitcher:bindHotkeys(mapping)",
         "desc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.",
         "doc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.\nCalling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.\n\nParameters:\n * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "369",
         "name": "bindHotkeys",
         "notes": [],
         "parameters": [
-          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs",
-          ""
+          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs"
         ],
         "returns": [
           " * The AppLauncherSwitcher object"
         ],
         "signature": "AppLauncherSwitcher:bindHotkeys(mapping)",
-        "stripped_doc": [
-          "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.",
-          "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
-          ""
-        ],
+        "stripped_doc": "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:bindHotKeys(mapping)",
         "desc": "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as",
         "doc": "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as\n`{ showGrid = {{\"cmd\",\"alt\"}, \".\"} }` (`showGrid` is treated as `show`), and starts the\nSpoon if it isn't started yet, as 1.x did when it was loaded.\n\nParameters:\n * mapping - a table mapping `showGrid` (or `show`) to a `{ mods, key }` pair\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "385",
         "name": "bindHotKeys",
         "notes": [],
         "parameters": [
-          " * mapping - a table mapping `showGrid` (or `show`) to a `{ mods, key }` pair",
-          ""
+          " * mapping - a table mapping `showGrid` (or `show`) to a `{ mods, key }` pair"
         ],
         "returns": [
           " * The AppLauncherSwitcher object"
         ],
         "signature": "AppLauncherSwitcher:bindHotKeys(mapping)",
-        "stripped_doc": [
-          "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as",
-          "`{ showGrid = {{\"cmd\",\"alt\"}, \".\"} }` (`showGrid` is treated as `show`), and starts the",
-          "Spoon if it isn't started yet, as 1.x did when it was loaded.",
-          ""
+        "stripped_doc": "`{ showGrid = {{\"cmd\",\"alt\"}, \".\"} }` (`showGrid` is treated as `show`), and starts the\nSpoon if it isn't started yet, as 1.x did when it was loaded.",
+        "type": "Method"
+      },
+      {
+        "def": "AppLauncherSwitcher:init()",
+        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has",
+        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has\nno side effects: tracking running apps starts with `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "317",
+        "name": "init",
+        "notes": [],
+        "parameters": [
+          " * None"
         ],
+        "returns": [
+          " * The AppLauncherSwitcher object"
+        ],
+        "signature": "AppLauncherSwitcher:init()",
+        "stripped_doc": "no side effects: tracking running apps starts with `start()`.",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:setPreferredScreen(name)",
         "desc": "Shows the popup on the screen with this name (see `preferredScreenName`).",
         "doc": "Shows the popup on the screen with this name (see `preferredScreenName`).\n\nParameters:\n * name - a screen name as `hs.screen:name()` reports it, or `nil` for the main screen\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "409",
         "name": "setPreferredScreen",
         "notes": [],
         "parameters": [
-          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the main screen",
-          ""
+          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the main screen"
         ],
         "returns": [
           " * The AppLauncherSwitcher object"
         ],
         "signature": "AppLauncherSwitcher:setPreferredScreen(name)",
-        "stripped_doc": [
-          "Shows the popup on the screen with this name (see `preferredScreenName`).",
-          ""
-        ],
+        "stripped_doc": "",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:show()",
         "desc": "Shows the app popup: the Dock's apps, then the other apps with a visible window (running",
         "doc": "Shows the app popup: the Dock's apps, then the other apps with a visible window (running\napps are tinted). Type a column letter (on the left of each tile) then a row letter (on the\nright) to launch or activate an app, or click its tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, switching to another app, or `timeout`\nseconds without a key close it. Calling `show()` while the popup is open closes it.\nStarts the Spoon first if `start()` was never called.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "548",
         "name": "show",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppLauncherSwitcher:show()",
-        "stripped_doc": [
-          "Shows the app popup: the Dock's apps, then the other apps with a visible window (running",
-          "apps are tinted). Type a column letter (on the left of each tile) then a row letter (on the",
-          "right) to launch or activate an app, or click its tile. An invalid letter flashes the",
-          "popup. Delete goes back to choosing a column. Esc, switching to another app, or `timeout`",
-          "seconds without a key close it. Calling `show()` while the popup is open closes it.",
-          "Starts the Spoon first if `start()` was never called.",
-          ""
-        ],
+        "stripped_doc": "apps are tinted). Type a column letter (on the left of each tile) then a row letter (on the\nright) to launch or activate an app, or click its tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, switching to another app, or `timeout`\nseconds without a key close it. Calling `show()` while the popup is open closes it.\nStarts the Spoon first if `start()` was never called.",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:showGrid()",
         "desc": "Deprecated alias for `show()`.",
         "doc": "Deprecated alias for `show()`.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "626",
         "name": "showGrid",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppLauncherSwitcher:showGrid()",
-        "stripped_doc": [
-          "Deprecated alias for `show()`.",
-          ""
+        "stripped_doc": "",
+        "type": "Method"
+      },
+      {
+        "def": "AppLauncherSwitcher:start()",
+        "desc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid",
+        "doc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid\nvalues to their defaults), then starts tracking running apps in the background, so the popup\nopens without delay. Safe to call repeatedly.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "332",
+        "name": "start",
+        "notes": [],
+        "parameters": [
+          " * None"
         ],
+        "returns": [
+          " * The AppLauncherSwitcher object"
+        ],
+        "signature": "AppLauncherSwitcher:start()",
+        "stripped_doc": "values to their defaults), then starts tracking running apps in the background, so the popup\nopens without delay. Safe to call repeatedly.",
+        "type": "Method"
+      },
+      {
+        "def": "AppLauncherSwitcher:stop()",
+        "desc": "Closes the popup if it is open and stops tracking running apps.",
+        "doc": "Closes the popup if it is open and stops tracking running apps.\nSafe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "351",
+        "name": "stop",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The AppLauncherSwitcher object"
+        ],
+        "signature": "AppLauncherSwitcher:stop()",
+        "stripped_doc": "Safe to call repeatedly, and before `start()`.",
         "type": "Method"
       }
     ],
     "Variable": [
       {
-        "def": "AppLauncherSwitcher.logger",
-        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
-        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console. For timings of each popup, set\n`spoon.AppLauncherSwitcher.logger.setLogLevel(\"debug\")`.",
-        "name": "logger",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppLauncherSwitcher.logger",
-        "stripped_doc": [
-          "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
-          "configuration and errors appear in the Hammerspoon Console. For timings of each popup, set",
-          "`spoon.AppLauncherSwitcher.logger.setLogLevel(\"debug\")`."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppLauncherSwitcher.timeout",
-        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
-        "name": "timeout",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppLauncherSwitcher.timeout",
-        "stripped_doc": [
-          "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-          "Defaults to `10`."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppLauncherSwitcher.grid",
-        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),\n`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0\u20131),\nand `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row\nletters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.\nDefaults to `{}`.",
-        "name": "grid",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppLauncherSwitcher.grid",
-        "stripped_doc": [
-          "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-          "(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),",
-          "`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0\u20131),",
-          "and `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,",
-          "`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row",
-          "letters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.",
-          "Defaults to `{}`."
-        ],
+        "def": "AppLauncherSwitcher.defaultHotkeys",
+        "desc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
+        "doc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "101",
+        "name": "defaultHotkeys",
+        "signature": "AppLauncherSwitcher.defaultHotkeys",
+        "stripped_doc": "",
         "type": "Variable"
       },
       {
         "def": "AppLauncherSwitcher.dimAlpha",
         "desc": "Opacity of the tiles outside the chosen column, from 0 to 1. Used when `grid.dimAlpha` is",
         "doc": "Opacity of the tiles outside the chosen column, from 0 to 1. Used when `grid.dimAlpha` is\nnot set. Defaults to `0.35`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "84",
         "name": "dimAlpha",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.dimAlpha",
-        "stripped_doc": [
-          "Opacity of the tiles outside the chosen column, from 0 to 1. Used when `grid.dimAlpha` is",
-          "not set. Defaults to `0.35`."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppLauncherSwitcher.preferredScreenName",
-        "desc": "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the",
-        "doc": "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the\nmain screen. When no screen has that name, the main screen is used. See `setPreferredScreen`.",
-        "name": "preferredScreenName",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppLauncherSwitcher.preferredScreenName",
-        "stripped_doc": [
-          "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the",
-          "main screen. When no screen has that name, the main screen is used. See `setPreferredScreen`."
-        ],
+        "stripped_doc": "not set. Defaults to `0.35`.",
         "type": "Variable"
       },
       {
         "def": "AppLauncherSwitcher.fadeDuration",
         "desc": "Deprecated and ignored: the column highlight is immediate. Setting it logs a warning.",
         "doc": "Deprecated and ignored: the column highlight is immediate. Setting it logs a warning.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "96",
         "name": "fadeDuration",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.fadeDuration",
-        "stripped_doc": [
-          "Deprecated and ignored: the column highlight is immediate. Setting it logs a warning."
-        ],
+        "stripped_doc": "",
         "type": "Variable"
       },
       {
-        "def": "AppLauncherSwitcher.defaultHotkeys",
-        "desc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
-        "doc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
-        "name": "defaultHotkeys",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppLauncherSwitcher.defaultHotkeys",
-        "stripped_doc": [
-          "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup."
-        ],
+        "def": "AppLauncherSwitcher.grid",
+        "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
+        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),\n`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0–1),\nand `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row\nletters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.\nDefaults to `{}`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "73",
+        "name": "grid",
+        "signature": "AppLauncherSwitcher.grid",
+        "stripped_doc": "(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),\n`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0–1),\nand `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row\nletters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.\nDefaults to `{}`.",
+        "type": "Variable"
+      },
+      {
+        "def": "AppLauncherSwitcher.logger",
+        "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
+        "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console. For timings of each popup, set\n`spoon.AppLauncherSwitcher.logger.setLogLevel(\"debug\")`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "31",
+        "name": "logger",
+        "signature": "AppLauncherSwitcher.logger",
+        "stripped_doc": "configuration and errors appear in the Hammerspoon Console. For timings of each popup, set\n`spoon.AppLauncherSwitcher.logger.setLogLevel(\"debug\")`.",
+        "type": "Variable"
+      },
+      {
+        "def": "AppLauncherSwitcher.preferredScreenName",
+        "desc": "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the",
+        "doc": "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the\nmain screen. When no screen has that name, the main screen is used. See `setPreferredScreen`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "90",
+        "name": "preferredScreenName",
+        "signature": "AppLauncherSwitcher.preferredScreenName",
+        "stripped_doc": "main screen. When no screen has that name, the main screen is used. See `setPreferredScreen`.",
+        "type": "Variable"
+      },
+      {
+        "def": "AppLauncherSwitcher.timeout",
+        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
+        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "67",
+        "name": "timeout",
+        "signature": "AppLauncherSwitcher.timeout",
+        "stripped_doc": "Defaults to `10`.",
         "type": "Variable"
       }
     ],
@@ -295,289 +243,237 @@
     "doc": "Keyboard-driven app launcher and switcher: a popup grid of your Dock apps, followed by the\nother apps that have a visible window. Running apps are tinted.\n\nEach tile shows its column letter on the left and its row letter on the right. Type the\ncolumn letter, then the row letter, to launch or activate that app (typing the same letter\ntwice picks that column and that row), or click the tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, the hotkey again, switching to another\napp, or `timeout` seconds without a key close it.\n\nConfigure it by setting the variables below on `spoon.AppLauncherSwitcher` in\n`~/.hammerspoon/init.lua`, then call `bindHotkeys()` and `start()`.\n\nUpgrading from 1.x: Esc closes the popup (`Q` is now an ordinary letter); call `start()`\n(the first popup starts the Spoon if you don't); `bindHotKeys{ showGrid = ... }` still\nworks but is deprecated in favor of `bindHotkeys{ show = ... }`; `fadeDuration` is ignored.",
     "items": [
       {
+        "def": "AppLauncherSwitcher:bindHotkeys(mapping)",
+        "desc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.",
+        "doc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.\nCalling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.\n\nParameters:\n * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "369",
+        "name": "bindHotkeys",
+        "notes": [],
+        "parameters": [
+          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs"
+        ],
+        "returns": [
+          " * The AppLauncherSwitcher object"
+        ],
+        "signature": "AppLauncherSwitcher:bindHotkeys(mapping)",
+        "stripped_doc": "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
+        "type": "Method"
+      },
+      {
+        "def": "AppLauncherSwitcher:bindHotKeys(mapping)",
+        "desc": "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as",
+        "doc": "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as\n`{ showGrid = {{\"cmd\",\"alt\"}, \".\"} }` (`showGrid` is treated as `show`), and starts the\nSpoon if it isn't started yet, as 1.x did when it was loaded.\n\nParameters:\n * mapping - a table mapping `showGrid` (or `show`) to a `{ mods, key }` pair\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "385",
+        "name": "bindHotKeys",
+        "notes": [],
+        "parameters": [
+          " * mapping - a table mapping `showGrid` (or `show`) to a `{ mods, key }` pair"
+        ],
+        "returns": [
+          " * The AppLauncherSwitcher object"
+        ],
+        "signature": "AppLauncherSwitcher:bindHotKeys(mapping)",
+        "stripped_doc": "`{ showGrid = {{\"cmd\",\"alt\"}, \".\"} }` (`showGrid` is treated as `show`), and starts the\nSpoon if it isn't started yet, as 1.x did when it was loaded.",
+        "type": "Method"
+      },
+      {
         "def": "AppLauncherSwitcher.defaultHotkeys",
         "desc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
         "doc": "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "101",
         "name": "defaultHotkeys",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.defaultHotkeys",
-        "stripped_doc": [
-          "Default hotkey mapping, used by `bindHotkeys()` with no argument. `show` opens the popup."
-        ],
+        "stripped_doc": "",
         "type": "Variable"
       },
       {
         "def": "AppLauncherSwitcher.dimAlpha",
         "desc": "Opacity of the tiles outside the chosen column, from 0 to 1. Used when `grid.dimAlpha` is",
         "doc": "Opacity of the tiles outside the chosen column, from 0 to 1. Used when `grid.dimAlpha` is\nnot set. Defaults to `0.35`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "84",
         "name": "dimAlpha",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.dimAlpha",
-        "stripped_doc": [
-          "Opacity of the tiles outside the chosen column, from 0 to 1. Used when `grid.dimAlpha` is",
-          "not set. Defaults to `0.35`."
-        ],
+        "stripped_doc": "not set. Defaults to `0.35`.",
         "type": "Variable"
       },
       {
         "def": "AppLauncherSwitcher.fadeDuration",
         "desc": "Deprecated and ignored: the column highlight is immediate. Setting it logs a warning.",
         "doc": "Deprecated and ignored: the column highlight is immediate. Setting it logs a warning.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "96",
         "name": "fadeDuration",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.fadeDuration",
-        "stripped_doc": [
-          "Deprecated and ignored: the column highlight is immediate. Setting it logs a warning."
-        ],
+        "stripped_doc": "",
         "type": "Variable"
       },
       {
         "def": "AppLauncherSwitcher.grid",
         "desc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),\n`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0\u20131),\nand `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row\nletters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.\nDefaults to `{}`.",
+        "doc": "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`\n(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),\n`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0–1),\nand `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row\nletters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.\nDefaults to `{}`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "73",
         "name": "grid",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.grid",
-        "stripped_doc": [
-          "Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`",
-          "(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),",
-          "`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0\u20131),",
-          "and `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,",
-          "`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row",
-          "letters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.",
-          "Defaults to `{}`."
-        ],
+        "stripped_doc": "(default 110), `cellHeight` (96), `iconSize` (48), `gap`, `padding`, `fontSize` (12),\n`addressFontSize`, `cornerRadius` (points), `flashDuration` (seconds), `dimAlpha` (0–1),\nand `background` / `flashColor` / `addressColor` / `badgeColor` (colors: `\"#RRGGBB\"`,\n`\"#RGB\"` or an `hs.drawing.color` table). `addressColor` is the color of the column and row\nletters; `badgeColor` tints running apps. E.g. `{ cellWidth = 130, badgeColor = \"#2E7D32\" }`.\nDefaults to `{}`.",
         "type": "Variable"
+      },
+      {
+        "def": "AppLauncherSwitcher:init()",
+        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has",
+        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has\nno side effects: tracking running apps starts with `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "317",
+        "name": "init",
+        "notes": [],
+        "parameters": [
+          " * None"
+        ],
+        "returns": [
+          " * The AppLauncherSwitcher object"
+        ],
+        "signature": "AppLauncherSwitcher:init()",
+        "stripped_doc": "no side effects: tracking running apps starts with `start()`.",
+        "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher.logger",
         "desc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
         "doc": "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the\nconfiguration and errors appear in the Hammerspoon Console. For timings of each popup, set\n`spoon.AppLauncherSwitcher.logger.setLogLevel(\"debug\")`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "31",
         "name": "logger",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.logger",
-        "stripped_doc": [
-          "The Spoon's `hs.logger` instance. Its log level is `\"info\"` by default. Warnings about the",
-          "configuration and errors appear in the Hammerspoon Console. For timings of each popup, set",
-          "`spoon.AppLauncherSwitcher.logger.setLogLevel(\"debug\")`."
-        ],
+        "stripped_doc": "configuration and errors appear in the Hammerspoon Console. For timings of each popup, set\n`spoon.AppLauncherSwitcher.logger.setLogLevel(\"debug\")`.",
         "type": "Variable"
       },
       {
         "def": "AppLauncherSwitcher.preferredScreenName",
         "desc": "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the",
         "doc": "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the\nmain screen. When no screen has that name, the main screen is used. See `setPreferredScreen`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "90",
         "name": "preferredScreenName",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
         "signature": "AppLauncherSwitcher.preferredScreenName",
-        "stripped_doc": [
-          "Name of the screen (as `hs.screen:name()` reports it) to show the popup on, or `nil` for the",
-          "main screen. When no screen has that name, the main screen is used. See `setPreferredScreen`."
-        ],
+        "stripped_doc": "main screen. When no screen has that name, the main screen is used. See `setPreferredScreen`.",
         "type": "Variable"
-      },
-      {
-        "def": "AppLauncherSwitcher.timeout",
-        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
-        "name": "timeout",
-        "notes": [],
-        "parameters": [],
-        "returns": [],
-        "signature": "AppLauncherSwitcher.timeout",
-        "stripped_doc": [
-          "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
-          "Defaults to `10`."
-        ],
-        "type": "Variable"
-      },
-      {
-        "def": "AppLauncherSwitcher:bindHotKeys(mapping)",
-        "desc": "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as",
-        "doc": "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as\n`{ showGrid = {{\"cmd\",\"alt\"}, \".\"} }` (`showGrid` is treated as `show`), and starts the\nSpoon if it isn't started yet, as 1.x did when it was loaded.\n\nParameters:\n * mapping - a table mapping `showGrid` (or `show`) to a `{ mods, key }` pair\n\nReturns:\n * The AppLauncherSwitcher object",
-        "name": "bindHotKeys",
-        "notes": [],
-        "parameters": [
-          " * mapping - a table mapping `showGrid` (or `show`) to a `{ mods, key }` pair",
-          ""
-        ],
-        "returns": [
-          " * The AppLauncherSwitcher object"
-        ],
-        "signature": "AppLauncherSwitcher:bindHotKeys(mapping)",
-        "stripped_doc": [
-          "Deprecated: use `bindHotkeys`. Binds hotkeys from a 1.x mapping such as",
-          "`{ showGrid = {{\"cmd\",\"alt\"}, \".\"} }` (`showGrid` is treated as `show`), and starts the",
-          "Spoon if it isn't started yet, as 1.x did when it was loaded.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppLauncherSwitcher:bindHotkeys(mapping)",
-        "desc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.",
-        "doc": "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.\nCalling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.\n\nParameters:\n * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs\n\nReturns:\n * The AppLauncherSwitcher object",
-        "name": "bindHotkeys",
-        "notes": [],
-        "parameters": [
-          " * mapping - (optional) a table mapping action names (`show`) to `{ mods, key }` pairs",
-          ""
-        ],
-        "returns": [
-          " * The AppLauncherSwitcher object"
-        ],
-        "signature": "AppLauncherSwitcher:bindHotkeys(mapping)",
-        "stripped_doc": [
-          "Binds hotkeys. `mapping` is a table like `{ show = {{\"ctrl\",\"alt\"}, \"a\"} }`.",
-          "Calling it again replaces the previous bindings; with no argument it binds `defaultHotkeys`.",
-          ""
-        ],
-        "type": "Method"
-      },
-      {
-        "def": "AppLauncherSwitcher:init()",
-        "desc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has",
-        "doc": "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has\nno side effects: tracking running apps starts with `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
-        "name": "init",
-        "notes": [],
-        "parameters": [
-          " * None",
-          ""
-        ],
-        "returns": [
-          " * The AppLauncherSwitcher object"
-        ],
-        "signature": "AppLauncherSwitcher:init()",
-        "stripped_doc": [
-          "Initializes the Spoon. `hs.loadSpoon` calls it; you don't need to call it yourself. It has",
-          "no side effects: tracking running apps starts with `start()`.",
-          ""
-        ],
-        "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:setPreferredScreen(name)",
         "desc": "Shows the popup on the screen with this name (see `preferredScreenName`).",
         "doc": "Shows the popup on the screen with this name (see `preferredScreenName`).\n\nParameters:\n * name - a screen name as `hs.screen:name()` reports it, or `nil` for the main screen\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "409",
         "name": "setPreferredScreen",
         "notes": [],
         "parameters": [
-          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the main screen",
-          ""
+          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the main screen"
         ],
         "returns": [
           " * The AppLauncherSwitcher object"
         ],
         "signature": "AppLauncherSwitcher:setPreferredScreen(name)",
-        "stripped_doc": [
-          "Shows the popup on the screen with this name (see `preferredScreenName`).",
-          ""
-        ],
+        "stripped_doc": "",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:show()",
         "desc": "Shows the app popup: the Dock's apps, then the other apps with a visible window (running",
         "doc": "Shows the app popup: the Dock's apps, then the other apps with a visible window (running\napps are tinted). Type a column letter (on the left of each tile) then a row letter (on the\nright) to launch or activate an app, or click its tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, switching to another app, or `timeout`\nseconds without a key close it. Calling `show()` while the popup is open closes it.\nStarts the Spoon first if `start()` was never called.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "548",
         "name": "show",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppLauncherSwitcher:show()",
-        "stripped_doc": [
-          "Shows the app popup: the Dock's apps, then the other apps with a visible window (running",
-          "apps are tinted). Type a column letter (on the left of each tile) then a row letter (on the",
-          "right) to launch or activate an app, or click its tile. An invalid letter flashes the",
-          "popup. Delete goes back to choosing a column. Esc, switching to another app, or `timeout`",
-          "seconds without a key close it. Calling `show()` while the popup is open closes it.",
-          "Starts the Spoon first if `start()` was never called.",
-          ""
-        ],
+        "stripped_doc": "apps are tinted). Type a column letter (on the left of each tile) then a row letter (on the\nright) to launch or activate an app, or click its tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, switching to another app, or `timeout`\nseconds without a key close it. Calling `show()` while the popup is open closes it.\nStarts the Spoon first if `start()` was never called.",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:showGrid()",
         "desc": "Deprecated alias for `show()`.",
         "doc": "Deprecated alias for `show()`.\n\nParameters:\n * None\n\nReturns:\n * None",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "626",
         "name": "showGrid",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * None"
         ],
         "signature": "AppLauncherSwitcher:showGrid()",
-        "stripped_doc": [
-          "Deprecated alias for `show()`.",
-          ""
-        ],
+        "stripped_doc": "",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:start()",
         "desc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid",
         "doc": "Checks the configuration variables (logging a warning for each problem, and resetting invalid\nvalues to their defaults), then starts tracking running apps in the background, so the popup\nopens without delay. Safe to call repeatedly.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "332",
         "name": "start",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * The AppLauncherSwitcher object"
         ],
         "signature": "AppLauncherSwitcher:start()",
-        "stripped_doc": [
-          "Checks the configuration variables (logging a warning for each problem, and resetting invalid",
-          "values to their defaults), then starts tracking running apps in the background, so the popup",
-          "opens without delay. Safe to call repeatedly.",
-          ""
-        ],
+        "stripped_doc": "values to their defaults), then starts tracking running apps in the background, so the popup\nopens without delay. Safe to call repeatedly.",
         "type": "Method"
       },
       {
         "def": "AppLauncherSwitcher:stop()",
         "desc": "Closes the popup if it is open and stops tracking running apps.",
         "doc": "Closes the popup if it is open and stops tracking running apps.\nSafe to call repeatedly, and before `start()`.\n\nParameters:\n * None\n\nReturns:\n * The AppLauncherSwitcher object",
+        "examples": [],
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "351",
         "name": "stop",
         "notes": [],
         "parameters": [
-          " * None",
-          ""
+          " * None"
         ],
         "returns": [
           " * The AppLauncherSwitcher object"
         ],
         "signature": "AppLauncherSwitcher:stop()",
-        "stripped_doc": [
-          "Closes the popup if it is open and stops tracking running apps.",
-          "Safe to call repeatedly, and before `start()`.",
-          ""
-        ],
+        "stripped_doc": "Safe to call repeatedly, and before `start()`.",
         "type": "Method"
+      },
+      {
+        "def": "AppLauncherSwitcher.timeout",
+        "desc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.",
+        "doc": "Seconds without a key press before the popup closes by itself. Must be greater than 0.\nDefaults to `10`.",
+        "file": "Source/AppLauncherSwitcher.spoon//init.lua",
+        "lineno": "67",
+        "name": "timeout",
+        "signature": "AppLauncherSwitcher.timeout",
+        "stripped_doc": "Defaults to `10`.",
+        "type": "Variable"
       }
     ],
     "name": "AppLauncherSwitcher",
-    "stripped_doc": [],
+    "stripped_doc": "other apps that have a visible window. Running apps are tinted.\n\nEach tile shows its column letter on the left and its row letter on the right. Type the\ncolumn letter, then the row letter, to launch or activate that app (typing the same letter\ntwice picks that column and that row), or click the tile. An invalid letter flashes the\npopup. Delete goes back to choosing a column. Esc, the hotkey again, switching to another\napp, or `timeout` seconds without a key close it.\n\nConfigure it by setting the variables below on `spoon.AppLauncherSwitcher` in\n`~/.hammerspoon/init.lua`, then call `bindHotkeys()` and `start()`.\n\nUpgrading from 1.x: Esc closes the popup (`Q` is now an ordinary letter); call `start()`\n(the first popup starts the Spoon if you don't); `bindHotKeys{ showGrid = ... }` still\nworks but is deprecated in favor of `bindHotkeys{ show = ... }`; `fadeDuration` is ignored.",
     "submodules": [],
     "type": "Module"
   }
