@@ -75,8 +75,7 @@
         "name": "setPreferredScreen",
         "notes": [],
         "parameters": [
-          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the screen with the",
-          "   focused window"
+          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the screen with the focused window"
         ],
         "returns": [
           " * The ChromeProfileSwitcher object"
@@ -436,8 +435,7 @@
         "name": "setPreferredScreen",
         "notes": [],
         "parameters": [
-          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the screen with the",
-          "   focused window"
+          " * name - a screen name as `hs.screen:name()` reports it, or `nil` for the screen with the focused window"
         ],
         "returns": [
           " * The ChromeProfileSwitcher object"
