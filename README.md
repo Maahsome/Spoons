@@ -28,3 +28,7 @@ The shared modules (`grid.lua`, `selector.lua`, `address.lua`) are edited in
     a window may get a different letter pair. There is no longer a 15-window limit.
   - `hotkey` + `bindHotkey()` and `showWindowChooser()` still work but are deprecated. Use
     `bindHotkeys{ show = ... }` and `show()`.
+- **ChromeProfileSwitcher 1.1** (from 1.0):
+  - New `preferredScreenName` setting and `setPreferredScreen(name)` method, as in
+    AppLauncherSwitcher. When that screen is connected, the popup opens on it. Otherwise (or
+    when unset) the popup opens on the screen with the focused window, as before.

@@ -14,7 +14,7 @@ obj.__index = obj
 
 -- Metadata
 obj.name     = "ChromeProfileSwitcher"
-obj.version  = "1.0.0"
+obj.version  = "1.1.0"
 obj.author   = "Christopher Maahs"
 obj.homepage = "https://git.alteryx.com/christopher.maahs/chrome-profile-switcher"
 obj.license  = "MIT - https://opensource.org/licenses/MIT"
@@ -113,6 +113,16 @@ obj.timeout = DEFAULTS.timeout
 --- Must be 0 or more. Defaults to `0.3`.
 obj.spaceSwitchDelay = DEFAULTS.spaceSwitchDelay
 
+--- ChromeProfileSwitcher.preferredScreenName
+--- Variable
+--- Name of the screen (as `hs.screen:name()` reports it, e.g. `"LG HDR 4K"`) to show the popup
+--- on, or `nil` to use the screen with the focused window. When no connected screen has that
+--- name, the screen with the focused window is used. Checked on every popup, so connecting or
+--- disconnecting a monitor needs no restart. To list the connected screen names, run
+--- `hs.fnutils.each(hs.screen.allScreens(), function(s) print(s:name()) end)` in the
+--- Hammerspoon Console. See `setPreferredScreen`. Defaults to `nil`.
+obj.preferredScreenName = nil
+
 --- ChromeProfileSwitcher.grid
 --- Variable
 --- Popup size and color overrides, merged over the built-in defaults. Keys: `cellWidth`,
@@ -155,6 +165,23 @@ end
 function obj:bindHotkeys(mapping)
   local spec = { show = function() self:_safely("show", self.show, self) end }
   hs.spoons.bindHotkeysToSpec(spec, mapping or self.defaultHotkeys)
+  return self
+end
+
+--- ChromeProfileSwitcher:setPreferredScreen(name)
+--- Method
+--- Shows the popup on the screen with this name (see `preferredScreenName`). Takes effect on
+--- the next popup.
+---
+--- Parameters:
+---  * name - a screen name as `hs.screen:name()` reports it, or `nil` for the screen with the
+---    focused window
+---
+--- Returns:
+---  * The ChromeProfileSwitcher object
+function obj:setPreferredScreen(name)
+  self.preferredScreenName = name
+  self.logger.i(string.format("preferred screen set to: %s", tostring(name)))
   return self
 end
 
@@ -267,6 +294,12 @@ function obj:_validateConfig()
       self[field] = DEFAULTS[field]
     end
   end
+  local psn = self.preferredScreenName
+  if psn ~= nil and (type(psn) ~= "string" or psn == "") then
+    warn(string.format("preferredScreenName: expected a non-empty string or nil, got %s; using the screen with the focused window",
+      type(psn) == "string" and '""' or type(psn)))
+    self.preferredScreenName = nil
+  end
 
   -- 2. Numbers
   local function checkNumber(field, ok, rule)
@@ -330,7 +363,7 @@ function obj:_activateOpts()
 end
 
 -- Options passed to grid.new: the valid settings from `self.grid` (known keys only; colors
--- parsed into tables; numbers >= 0), with `extra` (e.g. onSelect) laid over them. Invalid
+-- parsed into tables; numbers >= 0), with `extra` (e.g. onSelect, screen) laid over them. Invalid
 -- settings are dropped so the defaults apply; _validateConfig() warns about them.
 -- grid.new merges the result over grid.defaults.
 function obj:_gridOpts(extra)
@@ -349,13 +382,28 @@ function obj:_gridOpts(extra)
   return o
 end
 
+-- The screen to show the popup on: the connected screen named `preferredScreenName`, else the
+-- screen with the focused window (hs.screen.mainScreen()). Resolved on every show(), so
+-- monitor changes apply without a restart. Never throws on a bad value set after start().
+function obj:_screen()
+  local name = self.preferredScreenName
+  if type(name) == "string" and name ~= "" then
+    for _, s in ipairs(hs.screen.allScreens() or {}) do
+      if s:name() == name then return s end
+    end
+    self.logger.d("preferred screen '" .. name .. "' not connected; using the focused window's screen")
+  end
+  return hs.screen.mainScreen()
+end
+
 --- ChromeProfileSwitcher:show()
 --- Method
 --- Shows the profile chooser popup. Type a column letter (`A`–`D`, on the left of each tile)
 --- then a row letter (on the right) to activate a profile, or click its cell. An invalid
 --- letter flashes the popup. Delete goes back to choosing a column. Esc, switching to another
 --- app, or `timeout` seconds without a key close it. Calling `show()` while the popup is open
---- closes it.
+--- closes it. The popup opens on `preferredScreenName` if it is connected, else on the screen
+--- with the focused window.
 ---
 --- After a selection, the most recently used window of that profile comes forward (switching
 --- to its Space if needed). If the profile has no window, a new one opens in that profile.
@@ -385,6 +433,7 @@ function obj:show()
   -- Stored before show(), so _close() can still delete the canvas if show() throws.
   self._grid = grid.new(list, matcher, self:_gridOpts({
     onSelect = function(i) self:_safely("click", self._choose, self, i) end,
+    screen = self:_screen(),
   }))
   self._grid:show()
 
