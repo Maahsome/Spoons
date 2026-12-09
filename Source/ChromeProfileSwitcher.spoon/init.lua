@@ -1,12 +1,12 @@
 --- === ChromeProfileSwitcher ===
 ---
 --- Keyboard-driven Google Chrome profile switcher: a popup grid of profiles,
---- selected by typing a column letter then a row letter.
+--- selected by typing a column letter then a row letter, or with one key each (`profileKeys`).
 ---
 --- Configure it by setting the variables below on `spoon.ChromeProfileSwitcher` in
 --- `~/.hammerspoon/init.lua` **before** calling `start()`, which checks them and logs a warning
 --- for each problem. Profiles are keyed by their Chrome profile directory (`"Default"`,
---- `"Profile 2"`, ...), never by name. Profiles are re-read on every popup, so changes made
+--- `"Profile 2"`, ...), except in `profileKeys`, which names them. Profiles are re-read on every popup, so changes made
 --- after `start()` still apply on the next popup (they just aren't checked).
 
 local obj = {}
@@ -14,7 +14,7 @@ obj.__index = obj
 
 -- Metadata
 obj.name     = "ChromeProfileSwitcher"
-obj.version  = "1.1.0"
+obj.version  = "1.2.0"
 obj.author   = "Christopher Maahs"
 obj.homepage = "https://git.alteryx.com/christopher.maahs/chrome-profile-switcher"
 obj.license  = "MIT - https://opensource.org/licenses/MIT"
@@ -31,6 +31,7 @@ local matcher  = dofile(hs.spoons.resourcePath("matcher.lua"))
 local windows  = dofile(hs.spoons.resourcePath("windows.lua"))
 local grid     = dofile(hs.spoons.resourcePath("grid.lua"))
 local selector = dofile(hs.spoons.resourcePath("selector.lua"))
+local quickkeys = dofile(hs.spoons.resourcePath("quickkeys.lua"))
 
 -- Debug aid (read-only; see tests/QA.md): lets `hs -c` check that stop() unsubscribed the
 -- window filter, e.g. `spoon.ChromeProfileSwitcher._windows.wf == nil`.
@@ -87,6 +88,26 @@ obj.order = {}
 --- Variable
 --- Profile directories left out of the grid entirely, e.g. `{ "Profile 1" }`. Defaults to `{}`.
 obj.hidden = {}
+
+--- ChromeProfileSwitcher.profileKeys
+--- Variable
+--- Optional "quick keys" mode: the profiles to show, by name, each with a single key that
+--- activates it with one press while the popup is open. An ordered array, e.g.
+--- ```
+--- spoon.ChromeProfileSwitcher.profileKeys = {
+---   { name = "Work",     key = "w" },
+---   { name = "Personal", key = "p" },
+---   { name = "Prod AWS", key = "a" },
+--- }
+--- ```
+--- `name` is the profile's name as Chrome shows it (and `printProfiles()` prints it), compared
+--- exactly; a profile directory (`"Profile 2"`) also works. `key` is one letter `a`–`z` or digit
+--- `0`–`9`, case-insensitive. Only the listed profiles are shown, in this order, each tile showing
+--- its key. A name that matches no Chrome profile (or a hidden one) is left off the grid with a
+--- warning; an invalid or repeated key is skipped with a warning. `order` is ignored in this mode;
+--- `hidden` and `colors` still apply. If no entry matches a profile, the normal two-key grid is
+--- shown. Defaults to `{}` (the normal two-key grid).
+obj.profileKeys = {}
 
 --- ChromeProfileSwitcher.chromeAppName
 --- Variable
@@ -280,7 +301,7 @@ function obj:_validateConfig()
   local function warn(msg) warnings[#warnings + 1] = msg end
 
   -- 1. Types
-  for _, field in ipairs({ "colors", "order", "hidden", "grid" }) do
+  for _, field in ipairs({ "colors", "order", "hidden", "profileKeys", "grid" }) do
     if type(self[field]) ~= "table" then
       warn(string.format("%s: expected a table, got %s; using {}", field, type(self[field])))
       self[field] = {}
@@ -312,6 +333,8 @@ function obj:_validateConfig()
   end
   checkNumber("timeout", function(v) return v > 0 end, "> 0")
   checkNumber("spaceSwitchDelay", function(v) return v >= 0 end, ">= 0")
+  local _, keyWarnings = quickkeys.validate(self.profileKeys)
+  for _, w in ipairs(keyWarnings) do warn(w) end
 
   -- 3. Profile dirs and colors, against Local State
   local path = self.chromeUserDataDir .. "/Local State"
@@ -319,8 +342,17 @@ function obj:_validateConfig()
   if not ok or type(data) ~= "table" then
     warn("cannot read " .. path .. "; profile dirs in colors, order and hidden not checked")
   else
-    local _, parseWarnings = profiles.parse(data, { order = self.order, hidden = self.hidden })
+    local parsed, parseWarnings = profiles.parse(data, { order = self.order, hidden = self.hidden })
     for _, w in ipairs(parseWarnings) do warn(w) end
+    if parsed and #self.profileKeys > 0 then
+      local _, _, resolveWarnings = quickkeys.resolve(self.profileKeys, parsed)
+      -- validate's warnings were added above; keep only the ones about matching profiles
+      local seen = {}
+      for _, w in ipairs(keyWarnings) do seen[w] = true end
+      for _, w in ipairs(resolveWarnings) do
+        if not seen[w] then warn(w) end
+      end
+    end
     for _, w in ipairs(profiles.configWarnings(data, { colors = self.colors, hidden = self.hidden })) do
       warn(w)
     end
@@ -400,7 +432,9 @@ end
 --- Method
 --- Shows the profile chooser popup. Type a column letter (`A`–`D`, on the left of each tile)
 --- then a row letter (on the right) to activate a profile, or click its cell. An invalid
---- letter flashes the popup. Delete goes back to choosing a column. Esc, switching to another
+--- letter flashes the popup. Delete goes back to choosing a column. When `profileKeys` is set,
+--- only those profiles are shown, each with its key on the left, and one press of that key
+--- activates it (an unbound key flashes; Delete does nothing). Esc, switching to another
 --- app, or `timeout` seconds without a key close it. Calling `show()` while the popup is open
 --- closes it. The popup opens on `preferredScreenName` if it is connected, else on the screen
 --- with the focused window.
@@ -422,6 +456,21 @@ function obj:show()
     hs.alert.show("No Chrome profiles found")
     return
   end
+  -- Quick-keys mode: only the profiles in `profileKeys`, one key each. The full list is kept
+  -- for windows.activate, so title matching still sees every profile ("AWS" vs "Prod AWS").
+  local quick = false
+  if #tableOr(self.profileKeys) > 0 then
+    local quickList, keyToIndex, warnings = quickkeys.resolve(self.profileKeys, list)
+    for _, w in ipairs(warnings) do self:_warnOnce(w) end
+    if #quickList > 0 then
+      quick = true
+      self._allProfiles, self._keyMap = list, keyToIndex
+      list = quickList
+    else
+      self:_warnOnce("profileKeys: no entry matches a Chrome profile; showing the normal grid")
+    end
+  end
+
   local limit = matcher.COLUMNS * matcher.MAX_ROWS
   if #list > limit then
     -- once per start(), not on every popup
@@ -429,7 +478,7 @@ function obj:show()
   end
 
   self._profiles = list
-  self._sel = selector.new(math.min(#list, limit), matcher)
+  self._sel = (not quick) and selector.new(math.min(#list, limit), matcher) or nil
   -- Stored before show(), so _close() can still delete the canvas if show() throws.
   self._grid = grid.new(list, matcher, self:_gridOpts({
     onSelect = function(i) self:_safely("click", self._choose, self, i) end,
@@ -445,6 +494,12 @@ function obj:show()
     local handler = function() self:_safely("key " .. ch, self._onKey, self, ch) end
     self._modal:bind({}, ch, handler)
     self._modal:bind({ "shift" }, ch, handler) -- case-insensitive
+  end
+  if quick then
+    for d = 0, 9 do
+      local ch = tostring(d)
+      self._modal:bind({}, ch, function() self:_safely("key " .. ch, self._onKey, self, ch) end)
+    end
   end
   self._modal:bind({}, "escape", function() self:_safely("escape", self._close, self) end)
   self._modal:bind({}, "delete", function() self:_safely("delete", self._onBack, self) end)
@@ -467,8 +522,8 @@ end
 --- Method
 --- Prints each profile shown in the grid to the Hammerspoon Console as `dir<TAB>name`, in grid
 --- order. Use it to find the profile directories that `colors`, `order` and `hidden` are keyed
---- by. Profiles listed in `hidden` are left out; remove them from `hidden` to see every profile.
---- Doesn't open the popup.
+--- by, and the names that `profileKeys` uses. Profiles listed in `hidden` are left out; remove
+--- them from `hidden` to see every profile. Doesn't open the popup.
 ---
 --- Parameters:
 ---  * None
@@ -483,9 +538,20 @@ function obj:printProfiles()
   return list
 end
 
--- Handles one letter key typed while the popup is open.
+-- Handles one letter (or, in quick-keys mode, digit) key typed while the popup is open.
 function obj:_onKey(ch)
-  if not self._sel or not self._grid then return end
+  if not self._grid then return end
+  if self._keyMap then
+    local r = quickkeys.keyAction(self._keyMap, ch)
+    if r.action == "select" then
+      self:_choose(r.index)
+    else
+      self._grid:flash()
+      self:_restartTimer()
+    end
+    return
+  end
+  if not self._sel then return end
   local r = self._sel:key(ch)
   if r.action == "column" then
     self._grid:highlightColumn(r.col)
@@ -500,7 +566,7 @@ end
 
 -- Backspace while the popup is open: back to choosing a column.
 function obj:_onBack()
-  if not self._sel or not self._grid then return end
+  if self._keyMap or not self._sel or not self._grid then return end -- no column state in quick mode
   self._sel:back()
   self._grid:clearHighlight()
   self:_restartTimer()
@@ -512,11 +578,13 @@ function obj:_choose(i)
   local list = self._profiles
   local profile = list and list[i]
   if not profile then return end
+  -- every profile (not only the quick-keys subset), so title matching picks the right one
+  local all = self._allProfiles or list
   self.logger.i("selected " .. tostring(profile.displayName))
   -- Tear down the modal and canvas FIRST: otherwise the modal still holds the letter keys
   -- while Chrome takes focus, and the app watcher fires during activation.
   self:_close()
-  windows.activate(profile, list, matcher, self:_activateOpts())
+  windows.activate(profile, all, matcher, self:_activateOpts())
 end
 
 -- Closes the popup and releases its timer, app watcher, modal and canvas. Idempotent, and
@@ -526,7 +594,7 @@ end
 function obj:_close()
   local timer, watcher, modal, g = self._timer, self._appWatcher, self._modal, self._grid
   self._timer, self._appWatcher, self._modal, self._grid = nil, nil, nil, nil
-  self._sel, self._profiles = nil, nil
+  self._sel, self._profiles, self._keyMap, self._allProfiles = nil, nil, nil, nil
 
   local function step(what, fn, target)
     if target == nil then return end
