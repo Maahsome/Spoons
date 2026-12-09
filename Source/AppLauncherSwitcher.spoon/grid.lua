@@ -87,6 +87,8 @@ end
 --   icon        - (optional) an hs.image, drawn at the top of the tile. When any item has
 --                 one, every label moves to the bottom of its tile.
 --   badge       - (optional) true to tint the tile with `badgeColor` (e.g. a running app)
+--   keyLabel    - (optional) a non-empty string drawn in the left letter slot instead of the
+--                 column letter; the tile then has no row letter (a single-key selection)
 -- Each tile shows its column letter on the left and its row letter on the right.
 -- addr: an address.lua instance (COLUMNS, MAX_ROWS, rowCount, indexToAddress, letter,
 -- textColorFor).
@@ -178,6 +180,7 @@ function G.new(items, addr, opts)
   local iconEdge = math.max(0, math.min(o.iconSize, o.cellWidth - 2 * labelInset,
     o.cellHeight - labelH - 3 * ICON_TILE_INSET))
   self.cellColors, self.labelColors, self.hasIcon, self.hasBadge = {}, {}, {}, {}
+  self.hasRowTag = {}
   for i = 1, shown do
     local p = items[i]
     local c, r = addr.indexToAddress(i)
@@ -216,8 +219,13 @@ function G.new(items, addr, opts)
         textColor = copy(self.addressColor), textSize = o.addressFontSize, textAlignment = align,
         withShadow = true, shadow = copy(ADDRESS_SHADOW) })
     end
-    tag("colTag", addr.letter(c), x + ADDRESS_INSET, "left")
-    tag("rowTag", addr.letter(r), x + o.cellWidth - ADDRESS_INSET - aw, "right")
+    if type(p.keyLabel) == "string" and p.keyLabel ~= "" then
+      tag("colTag", p.keyLabel, x + ADDRESS_INSET, "left")
+    else
+      self.hasRowTag[i] = true
+      tag("colTag", addr.letter(c), x + ADDRESS_INSET, "left")
+      tag("rowTag", addr.letter(r), x + o.cellWidth - ADDRESS_INSET - aw, "right")
+    end
     -- added last, so a long name is never drawn under a letter
     local labelFrame
     if hasIcons then
@@ -277,7 +285,7 @@ local function paintCell(self, i, dim)
   set(self, "label" .. i, "textColor", copy(self.labelColors[i], dim and { alpha = a } or nil))
   local tagColor = copy(self.addressColor, dim and { alpha = a } or nil)
   set(self, "colTag" .. i, "textColor", tagColor)
-  set(self, "rowTag" .. i, "textColor", copy(tagColor))
+  if self.hasRowTag[i] then set(self, "rowTag" .. i, "textColor", copy(tagColor)) end
   if self.hasIcon[i] then set(self, "icon" .. i, "imageAlpha", dim and a or 1) end
   if self.hasBadge[i] then
     -- scaled, not replaced: the tint is already translucent
@@ -336,7 +344,7 @@ function G:delete()
   end
   self.canvas, self.idx, self.cellColors, self.labelColors = nil, nil, nil, nil
   self.columnFrames, self.addressColor, self.badgeColor = nil, nil, nil
-  self.hasIcon, self.hasBadge = nil, nil
+  self.hasIcon, self.hasBadge, self.hasRowTag = nil, nil, nil
 end
 
 return G
